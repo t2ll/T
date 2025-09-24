@@ -1,0 +1,34 @@
+-- LocalScript em StarterPlayerScripts
+local UserInputService = game:GetService("UserInputService")
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local sentado = false -- Estado atual
+
+-- Função para alternar sentar
+local function alternarSentar(humanoid)
+    sentado = not sentado
+    humanoid.Sit = sentado
+end
+
+-- Função para conectar o InputBegan no novo personagem
+local function conectarPersonagem(character)
+    local humanoid = character:WaitForChild("Humanoid")
+
+    -- Conecta a tecla F para alternar sentar
+    UserInputService.InputBegan:Connect(function(input, gameProcessedEvent)
+        if gameProcessedEvent then return end
+        if input.KeyCode == Enum.KeyCode.F then
+            alternarSentar(humanoid)
+        end
+    end)
+end
+
+-- Conecta ao personagem atual ou quando ele respawna
+if player.Character then
+    conectarPersonagem(player.Character)
+end
+
+player.CharacterAdded:Connect(function(character)
+    conectarPersonagem(character)
+end)
